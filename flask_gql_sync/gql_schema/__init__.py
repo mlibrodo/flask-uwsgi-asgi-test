@@ -1,4 +1,4 @@
-from _gql_schema import schema as gql_schema
+from ._gql_schema import schema as gql_schema
 
 # {
 #    librodo:family(familyName:"Librodo") {

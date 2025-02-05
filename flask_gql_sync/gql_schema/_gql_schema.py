@@ -1,5 +1,6 @@
 from __future__ import annotations
 import graphene
+from ddtrace import tracer
 from graphql import ResolveInfo
 
 from promise import Promise
@@ -28,10 +29,11 @@ class FamilyMemberDataloader(DataLoader):
         super().__init__()
         self.family_name = family_name
 
+    @tracer.wrap(name="FamilyMemberDataloader.batch_load_fn")
     def batch_load_fn(self, keys):
         query = f"""SELECT pg_sleep(5), '{{"familyName": "{self.family_name}"}}'"""
         print(f"Running query {query}")
-        run_db_query(query)
+        run_db_query(query)  # synchronous DB query
         return Promise.resolve([FamilyMember(first_name='XXX', last_name=self.family_name, role=key) for key in keys])
 
 
@@ -69,6 +71,7 @@ class FamilyMember(graphene.ObjectType):
     last_name = graphene.String()
     first_name = graphene.String()
     role = graphene.String()
+
 
 
 schema = graphene.Schema(query=RootQuery)

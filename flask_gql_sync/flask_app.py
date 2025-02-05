@@ -1,7 +1,14 @@
+from ddtrace import patch
+from ddtrace import config
+
 from flask import Flask
 from flask_graphql import GraphQLView
 
-from .gql_schema import gql_schema
+patch(flask=True)
+patch(psycopg=True)
+config.flask['service_name'] = 'LIBRODO-flask-graphql-sync'
+
+from flask_gql_sync.gql_schema import gql_schema
 
 app = Flask(__name__)
 
@@ -18,6 +25,3 @@ app.add_url_rule(
     ),
 )
 
-# ✅ Run Flask App
-if __name__ == "__main__":
-    app.run(debug=True, port=8000)
