@@ -32,7 +32,7 @@ class FamilyMemberDataloader(DataLoader):
     @tracer.wrap(name="FamilyMemberDataloader.batch_load_fn")
     def batch_load_fn(self, keys):
         query = f"""SELECT pg_sleep(5), '{{"familyName": "{self.family_name}"}}'"""
-        print(f"Running query {query}")
+        print(f"Running query {query} for key {keys}")
         run_db_query(query)  # synchronous DB query
         return Promise.resolve([FamilyMember(first_name='XXX', last_name=self.family_name, role=key) for key in keys])
 

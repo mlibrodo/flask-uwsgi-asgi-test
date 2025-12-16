@@ -10,7 +10,7 @@ import aiomonitor
 import os
 
 DELAY = 30  # seconds
-SHORT_DELAY = 2  # seconds
+SHORT_DELAY = 10  # seconds
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -19,6 +19,14 @@ app = FastAPI()
 
 loop = asyncio.get_running_loop()
 loop.set_debug(True)
+
+@app.get("/")
+def hello():
+    pid = os.getpid()
+    thread_id = threading.get_ident()
+    time.sleep(5)
+    return JSONResponse({"message": "Hello World", "pid": pid, "thread_id": thread_id})
+
 
 @app.get("/fast")
 async def async_fast():
